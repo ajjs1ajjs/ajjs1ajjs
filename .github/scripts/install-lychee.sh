@@ -28,7 +28,7 @@ readonly install_dir="$runner_temp/lychee/bin"
 readonly work_dir="$(mktemp -d "$runner_temp/lychee-download.XXXXXX")"
 trap 'rm -rf "$work_dir"' EXIT
 
-curl --fail --location --silent --show-error \
+curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
   --retry 2 --connect-timeout 10 --max-time 60 \
   --output "$work_dir/$archive" \
   "https://github.com/lycheeverse/lychee/releases/download/lychee-$version/$archive"
