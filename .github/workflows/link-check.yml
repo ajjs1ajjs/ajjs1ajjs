@@ -37,7 +37,7 @@ jobs:
           lychee --verbose --no-progress \
             --max-retries 2 --retry-wait-time 2 --timeout 20 \
             --format markdown --output "$RUNNER_TEMP/lychee-summary.md" \
-            './README.md' './AUDIT_REPORT.md'
+            './README.md'
           result=$?
           set -e
           if [[ -f "$RUNNER_TEMP/lychee-summary.md" ]]; then

@@ -1,13 +1,13 @@
 <div align="center">
 
 # 📦 DIST Ecosystem
-*Проєктую й супроводжую backup, моніторинг, self-hosted сервіси та десктоп-застосунки. DIST — власна екосистема з 19 продуктів для Linux, Windows і Web.*
+*Проєктую й супроводжую backup, моніторинг, self-hosted сервіси та десктоп-застосунки. DIST — власна екосистема з 19 продуктів для Linux, Windows, macOS і Web.*
 
 <br/>
 
 [![DIST Hub](https://img.shields.io/badge/DIST_Hub-19_Apps_%26_Games-059669?style=for-the-badge&logo=github&logoColor=white)](https://ajjs1ajjs.github.io/dist/)
 [![Email](https://img.shields.io/badge/Email-Contact-ea4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:yaroslav.andreichuk@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-Contact-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+380979454941)
+[![Telegram](https://img.shields.io/badge/Telegram-Contact-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Andreichuk_Yaroslav)
 
 <br/>
 
@@ -35,7 +35,7 @@
 | **[RDM Manager](https://ajjs1ajjs.github.io/dist/p/rdm/)** | Менеджер віддалених підключень: SSH / RDP / тунелі в одному вікні з шифруванням ключів | `C# (.NET)` `SQLite` |
 | **[WPods](https://ajjs1ajjs.github.io/dist/p/wpods/)** | Функції AirPods на Windows 11 без Test Mode + фікс MediaTek MT7921 | `C# (.NET)` `WinUSB` |
 | **[Claude Switch](https://ajjs1ajjs.github.io/dist/p/claude-switch/)** | Мінімалістичний перемикач акаунтів Claude Desktop у треї з перенесенням чатів і лімітами 5h/week | `Go` `Windows` `macOS` |
-| **[Codex Switch](https://ajjs1ajjs.github.io/dist/p/codex-switch/)** | Нативний перемикач акаунтів Codex Desktop зі шкалами залишку лімітів | `Swift` `.NET WPF` `macOS` |
+| **[Codex Switch](https://ajjs1ajjs.github.io/dist/p/codex-switch/)** | Нативний перемикач акаунтів Codex Desktop зі шкалами залишку лімітів | `Swift` `.NET WPF` `macOS` `Windows` |
 | **[Світло ІФ](https://ajjs1ajjs.github.io/dist/p/svitlo-if/)** | Telegram-бот графіків відключень світла в Івано-Франківську: HD-картки, пошук за адресою та сповіщення | `Node.js 22` `TypeScript` `grammY` `SQLite` |
 
 ---
@@ -45,7 +45,7 @@
 | Напрям | Технології та інструменти |
 | :--- | :--- |
 | **Cloud & Інфраструктура** | `Kubernetes` `Docker` `CI/CD` `Cloudflare Workers` `Linux` `Prometheus / Monitoring` |
-| **Мови програмування** | `Go` `Rust` `C# (.NET)` `TypeScript` `JavaScript` `SQL` `Bash` |
+| **Мови програмування** | `Go` `Rust` `C# (.NET)` `Swift` `TypeScript` `JavaScript` `SQL` `Bash` |
 | **Frontend & Desktop** | `Svelte` `Tauri` `PWA` `HTML5 / CSS3` |
 | **Бази даних & Сховища** | `SQLite` `PostgreSQL` |
 
@@ -57,9 +57,9 @@
 <br/>
 
 **DIST Ecosystem — Infrastructure, Desktop & Web**  
-*I design and operate backups, monitoring, self-hosted services and desktop apps. DIST is my own ecosystem of 19 products for Linux, Windows and the Web.*
+*I design and operate backups, monitoring, self-hosted services and desktop apps. DIST is my own ecosystem of 19 products for Linux, Windows, macOS, and the Web.*
 
-- **DIST Release Hub:** [ajjs1ajjs.github.io/dist](https://ajjs1ajjs.github.io/dist/) — 19 standalone tools for Linux, Windows, and Web (Enterprise Backup **[BCK](https://ajjs1ajjs.github.io/dist/p/bck/)**, Kubernetes IDE **[KubeLens](https://ajjs1ajjs.github.io/dist/p/kubelens/)**, NOC Monitoring **[PyMon](https://ajjs1ajjs.github.io/dist/p/pymon/)**, Self-Hosted Git **[MyGit](https://ajjs1ajjs.github.io/dist/p/mygit/)**, SLA Sentinel **[Uptime Monitor](https://ajjs1ajjs.github.io/dist/p/uptime/)**, Network Discovery **[NetScope](https://ajjs1ajjs.github.io/dist/p/netscope/)**, and **[RDM Manager](https://ajjs1ajjs.github.io/dist/p/rdm/)**), distributed with `SHA-256` checksums, `Minisign / Ed25519` signatures, and zero telemetry.
-- **Contact:** [yaroslav.andreichuk@gmail.com](mailto:yaroslav.andreichuk@gmail.com) · [Telegram](https://t.me/+380979454941)
+- **DIST Release Hub:** [ajjs1ajjs.github.io/dist](https://ajjs1ajjs.github.io/dist/) — 19 standalone apps & games for Linux, Windows, macOS, and Web PWA, including **[BCK](https://ajjs1ajjs.github.io/dist/p/bck/)**, **[KubeLens](https://ajjs1ajjs.github.io/dist/p/kubelens/)**, **[PyMon NOC](https://ajjs1ajjs.github.io/dist/p/pymon/)**, **[MyGit](https://ajjs1ajjs.github.io/dist/p/mygit/)**, **[Uptime Monitor](https://ajjs1ajjs.github.io/dist/p/uptime/)**, **[NetScope Enterprise](https://ajjs1ajjs.github.io/dist/p/netscope/)**, **[RDM Manager](https://ajjs1ajjs.github.io/dist/p/rdm/)**, **[WPods](https://ajjs1ajjs.github.io/dist/p/wpods/)**, **[Claude Switch](https://ajjs1ajjs.github.io/dist/p/claude-switch/)**, **[Codex Switch](https://ajjs1ajjs.github.io/dist/p/codex-switch/)**, and **[Svitlo IF](https://ajjs1ajjs.github.io/dist/p/svitlo-if/)**, distributed with `SHA-256` checksums, `Minisign / Ed25519` signatures, and zero telemetry.
+- **Contact:** [yaroslav.andreichuk@gmail.com](mailto:yaroslav.andreichuk@gmail.com) · [Telegram](https://t.me/Andreichuk_Yaroslav)
 
 </details>

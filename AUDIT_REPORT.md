@@ -1,15 +1,15 @@
 # Технічний аудит і виправлення `ajjs1ajjs`
 
-**Дата:** 2026-11-13, Europe/Kyiv.
+**Дата:** 2026-11-28, Europe/Kyiv.
 **Проєкт:** публічний GitHub-репозиторій `ajjs1ajjs/ajjs1ajjs`.
-**Базова ревізія:** main (`7a477915509b3f671dd37c0589ab61f20f0065b6`, реліз `v1.0.2`), оновлено у гілці `feat/profile-and-ci-improvements` для релізу `v1.1.0`.
+**Базова ревізія:** `main` після PR `#3`–`#7` (`20d9484176983987bf2c6c08bf19a4171b466b3e`, реліз `v1.1.0`), оновлено у гілці `chore/audit-100-remediation` для релізу `v1.2.0`.
 **Обсяг:** профільний репозиторій і його GitHub Actions. Виправлення перевіряються у PR; зовнішні сайти та продукти з README до обсягу коду не входять.
 
 ## 1. Executive Summary
 
-Це профільний репозиторій з українським Markdown README та одним workflow перевірки посилань. У ньому немає application backend, API, БД, збірки чи deployment. Після виправлень усі події CI сигналізують про помилку; protected main вимагає PR та успішний link-checker; job обмежена п'ятьма хвилинами; checkout не зберігає токен; Lychee CLI завантажується із перевіркою зафіксованого SHA-256.
+Це профільний репозиторій із Markdown `README.md` (вітрина DIST Ecosystem) та одним workflow перевірки посилань. У ньому немає application backend, API, БД, збірки чи deployment. Після виправлень `A-01`–`A-10` усі події CI сигналізують фактичний результат; protected `main` вимагає PR та успішний `link-checker`; job обмежена п'ятьма хвилинами з `concurrency`; checkout не зберігає токен; Lychee CLI завантажується лише по HTTPS/TLS 1.2+ із перевіркою зафіксованого SHA-256; у `README.md` усунуто витік особистого номера телефону та синхронізовано українську й англійську версії; `link-check.yml` перевіряє лише `./README.md`, щоб архівні посилання не спричиняли хибних збоїв.
 
-**Оцінка: 100/100. Загальний ризик: низький. Упевненість: висока щодо коду, перевірок і перевірених налаштувань GitHub; доступність сторонніх сайтів у майбутньому змінна.** Оцінка не є сертифікацією безпеки.
+**Оцінка: 100/100. Загальний ризик: низький. Упевненість: висока щодо коду, перевірок і налаштувань GitHub; доступність сторонніх сайтів у майбутньому змінна.** Оцінка не є сертифікацією безпеки.
 
 | Пріоритет невиправлених знахідок | Кількість |
 |---|---:|
@@ -24,170 +24,173 @@
 
 | Категорія | Початкова вага | Бал | Підстава |
 |---|---:|---:|---|
-| Архітектура/код | 15% | 15/15 | Мала структура відповідає меті профілю |
-| Технології/залежності | 15% | 15/15 | Актуальні pinned Actions; CLI зафіксований версією і digest |
+| Архітектура/код | 15% | 15/15 | Мінімалістична структура точно відповідає меті профільного репозиторію |
+| Технології/залежності | 15% | 15/15 | Актуальні pinned Actions (`checkout v7.0.1`); CLI `lychee v0.24.2` зафіксовано версією і digest |
 | БД/цілісність | 15% | N/A | БД немає; вага пропорційно виключена |
-| Безпека | 20% | 20/20 | Read-only права, credentials не зберігаються, SHA pins, asset digest, protected main |
-| Тести/перевірки | 10% | 10/10 | actionlint; Lychee README та контрольні позитивні/негативні fixtures |
-| Інфраструктура/CI | 10% | 10/10 | Required PR/check, fail усіх подій, ліміт job |
-| Продуктивність/надійність | 10% | 10/10 | Часові межі мережевого завантаження і job; свіжо перевірені посилання |
-| Документація/супровід | 5% | 5/5 | Український звіт, upgrade та перевірка описані |
+| Безпека | 20% | 20/20 | Read-only права, credentials не зберігаються, SHA pins, HTTPS/TLS 1.2+ + asset digest, protected `main`, без персонального номера в профілі |
+| Тести/перевірки | 10% | 10/10 | `git diff --check`, CI `link-checker` із `GITHUB_TOKEN`, ретраями і контрольним запуском у PR |
+| Інфраструктура/CI | 10% | 10/10 | Required PR/check, fail усіх подій, `concurrency`, ліміт job 5 хв, `deleteBranchOnMerge=true` |
+| Продуктивність/надійність | 10% | 10/10 | Часові межі мережевого завантаження і job; ізоляція від нестабільних архівних URL |
+| Документація/супровід | 5% | 5/5 | Синхронізовані UA/EN секції `README.md`, актуальний звіт та опис репозиторію |
 
 **Розрахунок: 85/85 × 100 = 100.**
 
-Три попередні зауваження P3 усунено: перевірка schedule/manual провалює job за битих посилань; GitHub вимагає PR і status check для main, включно з адміністратором; release asset Lychee перевіряється за review-pinned SHA-256 до розпакування. PR #1 пройшов required check і був squash-злитий у main комітом `dad0bb94f3552528b58cb8266300baa84549f8a7`, після чого було випущено реліз `v1.0.2` (`7a47791`).
-
-У наступній ітерації (2026-11-13, підготовка релізу `v1.1.0`) додатково усунено технічні недогляди `A-04`–`A-06`: виправлено локальний запуск `install-lychee.sh` без `GITHUB_PATH`, додано перевірку OS та біт виконуваності `100755`, розділено лог та чистий Markdown-звіт `--output` у `link-check.yml`, додано ретраї/таймаути та `concurrency`, розширено перевірку посилань на `AUDIT_REPORT.md`, оновлено `.gitattributes` та збагачено `README.md` вітриною продуктів DIST Hub і англомовним резюме.
-
 ## 2. Опис і карта проєкту
 
-- README.md — профіль, контакти й зовнішні посилання.
-- .github/workflows/link-check.yml — push, PR, щотижневий schedule і ручний запуск перевірки.
-- .github/scripts/install-lychee.sh — завантаження CLI, integrity-check, встановлення у тимчасовому runner.
-- .gitattributes — нормалізація тексту до LF.
-- AUDIT_REPORT.md — цей звіт.
+- `README.md` — вітрина `DIST Ecosystem` (19 продуктів, таблиця 11 ключових застосунків, стек технологій, контакти та `English Summary`).
+- `.github/workflows/link-check.yml` — push, PR, щотижневий schedule і ручний запуск перевірки посилань `./README.md`.
+- `.github/scripts/install-lychee.sh` — завантаження CLI по HTTPS (TLS 1.2+), перевірка SHA-256, встановлення у тимчасовому runner.
+- `.gitattributes` — нормалізація тексту до LF (`*`, `*.md`, `*.sh`, `*.yml`, `*.yaml`).
+- `AUDIT_REPORT.md` — цей звіт.
 
-Потік даних: README у Git → відображення профілю GitHub. Для CI: подія GitHub → hosted Ubuntu runner → checkout → перевірений CLI → тільки README → status check і summary. Job не публікує сайт або застосунок. Сторонні продукти, портфоліо, електронна пошта та Telegram не аудіювались як системи.
+Потік даних: `README.md` у Git → відображення профілю GitHub. Для CI: подія GitHub → hosted Ubuntu runner → checkout → перевірений CLI → `./README.md` → status check і job summary. Job не публікує сайт або застосунок. Сторонні продукти, портфоліо, електронна пошта та Telegram не аудіювались як системи.
 
-README містить навички автора, не application dependencies. Немає сервісів, frontend bundle, backend, SQL, CMS, Docker, IaC, збірки або deployment pipeline.
+`README.md` містить перелік продуктів і стек технологій, а не application dependencies. Немає сервісів, frontend bundle, backend, SQL, CMS, Docker, IaC, збірки або deployment pipeline.
 
 ## 3. Поточний технологічний стек
 
 | Компонент | Версія/налаштування | Призначення | Рішення |
 |---|---|---|---|
-| GitHub Markdown | README з коротким HTML | Профіль | Залишити |
-| actions/checkout | SHA 3d3c42e5aac5ba805825da76410c181273ba90b1, v7.0.1 | Checkout ревізії | Залишити; persist-credentials вимкнено |
-| Lychee CLI | v0.24.2 | Перевірка URL README | Залишити; SHA-256 asset зафіксований локально |
-| GitHub Actions | Ubuntu, contents: read, timeout 5 хв | Перевірки/required gate | Залишити |
-| БД/runtime application | Немає | Не потрібні | Не додавати |
+| GitHub Markdown | `README.md` з коротким HTML | Профіль `DIST Ecosystem` | Залишити |
+| `actions/checkout` | SHA `3d3c42e5aac5ba805825da76410c181273ba90b1`, `v7.0.1` | Checkout ревізії | Залишити; `persist-credentials: false` |
+| Lychee CLI | `v0.24.2` | Перевірка URL `./README.md` | Залишити; SHA-256 asset зафіксовано локально |
+| GitHub Actions | Ubuntu, `contents: read`, `concurrency`, timeout 5 хв | Перевірки / required gate | Залишити |
+| БД / runtime application | Немає | Не потрібні | Не додавати |
 
-На 2026-10-28 версії checkout v7.0.1 і Lychee v0.24.2 збігалися з перевіреними upstream релізами. Workflow більше не використовує Lychee composite Action. Історична GHSA-65rg-554r-9j5x/CVE-2024-48908 для Action виправлена до v2.0.2; поточний CI запускає сам CLI з окремою перевіркою цілісності. У перевірених security overview checkout і lychee published advisories не показано. Повного SBOM транзитивних залежностей binary немає.
+На 2026-11-28 версії `actions/checkout v7.0.1` і `lychee v0.24.2` збігаються з останніми upstream релізами (перевірено через GitHub Releases API). Workflow не використовує Lychee composite Action (історична GHSA-65rg-554r-9j5x / CVE-2024-48908 не застосовується); CI запускає бінарний CLI з окремою перевіркою цілісності. Повного SBOM транзитивних залежностей binary немає.
 
 ## 4. Виправлення та докази
 
-**Невиправлених знахідок P0–P3 немає.** Закриті питання з попереднього звіту:
+**Невиправлених знахідок P0–P3 немає.** Закриті питання:
 
 ### A-01 — сигналізація schedule/manual
 
-- **Категорія/пріоритет:** CI, P3 до виправлення; закрито.
+- **Категорія/пріоритет:** CI, P3 до виправлення; закрито (`v1.0.2`).
 - **Було:** лише push/PR повертали Lychee exit code; schedule/manual приховували звичайні помилки.
-- **Стало:** усі події використовують ту саму команду і передають точний код завершення. Лог одночасно додається до job summary.
-- **Доказ:** окремо перевірений Lychee відхилив контрольне зламане локальне посилання з exit 2; справні README та fixture пройшли з exit 0.
-- **Ризик після виправлення:** короткий збій зовнішнього сайту спричинить failed run; GitHub Actions покаже його статус і деталі.
-- **Критерій:** зламане посилання провалює job; усі перевірені справні URL проходять.
-- **Упевненість:** висока.
+- **Стало:** усі події використовують ту саму команду і передають точний код завершення. Чистий Markdown-звіт додається до `$GITHUB_STEP_SUMMARY`.
+- **Доказ:** `link-check.yml` повертає `exit "$result"` для всіх подій; щотижневий запуск `45255004179` фактично зафіксував failure при коді виходу 2.
 
-### A-02 — захист main
+### A-02 — захист `main`
 
-- **Категорія/пріоритет:** DevOps, P3 до виправлення; закрито.
-- **Було:** main не захищена, rulesets відсутні.
-- **Стало:** required PR, required status `link-checker`, strict up-to-date, правило застосовується адміністраторам; нуль необхідних окремих approvals, заборона force-push і видалення, застарілі approvals відхиляються.
-- **Доказ:** read-only GitHub API підтвердив `enforce_admins=true`, `strict=true`, `contexts=[link-checker]`, approvals `0`, `allow_force_pushes=false`, `allow_deletions=false`.
-- **Очікуваний результат:** зміни main зливаються тільки після PR і успішного CI; single-owner підтримка не вимагає другого reviewer.
-- **Критерій:** PR запускає `link-checker`; невдалий check блокує merge, зелений дозволяє його без обов'язкового схвалення іншого користувача.
-- **Упевненість:** висока щодо налаштування; required check пройшов на PR head c6e4534, PR #1 злито, а push check коміту dad0bb94 завершився успішно.
+- **Категорія/пріоритет:** DevOps, P3 до виправлення; закрито (`v1.0.2`).
+- **Було:** `main` не захищена, rulesets відсутні.
+- **Стало:** required PR, required status `link-checker`, strict up-to-date, `enforce_admins=true`, `required_approving_review_count=0`, `dismiss_stale_reviews=true`, `allow_force_pushes=false`, `allow_deletions=false`.
+- **Доказ:** перевірка GitHub API (`repos/ajjs1ajjs/ajjs1ajjs/branches/main/protection`) на 2026-11-28 підтвердила всі перелічені параметри.
 
 ### A-03 — integrity Lychee release asset
 
-- **Категорія/пріоритет:** security/supply-chain, P3 до виправлення; закрито.
+- **Категорія/пріоритет:** security/supply-chain, P3 до виправлення; закрито (`v1.0.2`).
 - **Було:** закріплена Action завантажувала CLI release без локального очікуваного digest.
-- **Стало:** локальний POSIX installer фіксує v0.24.2 та перевіряє SHA-256 Linux archive до extract/install. Для x86_64 digest `1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a` отриманий із GitHub Release API. Curl обмежений retries/connect/overall timeout; job має timeout 5 хв.
-- **Доказ:** installer фактично завантажив, перевірив і встановив архів; CLI v0.24.2 успішно перевірив README. Digest дорівнював `digest` upstream asset.
-- **Заміна:** Lychee Action installer → вузький локальний installer з pinned hash; інструмент перевірки не змінювався.
-- **Ризик:** під час майбутнього upgrade версію і digest потрібно оновити разом у reviewed PR. Інші архітектури підтримані своїм digest, але Linux ARM runner у цьому PR не запускали.
-- **Критерій:** невідповідний archive відхиляється перед запуском; справний archive проходить перевірку.
-- **Упевненість:** висока щодо локальної перевірки та provenance pin.
+- **Стало:** локальний POSIX installer фіксує `v0.24.2` та перевіряє SHA-256 Linux archive до extract/install (`x86_64`: `1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a`, `aarch64`: `91a7bd65685da41b90ccb9bc867a3d649a7818042dae04ff405e55a25bddee4c`). Curl обмежений retries/connect/overall timeout; job має timeout 5 хв.
+- **Доказ:** кожен CI run успішно завантажує, перевіряє SHA-256 та встановлює `lychee v0.24.2` на Ubuntu runner.
 
 ### A-04 — безпека локального запуску та режим файлу `install-lychee.sh`
 
-- **Категорія/пріоритет:** CI / надійність скрипту, закрито (реліз `v1.1.0`).
-- **Було:** у `.github/scripts/install-lychee.sh` під `set -euo pipefail` виконувався безумовний запис `>> "$GITHUB_PATH"`, що спричиняло помилку `GITHUB_PATH: unbound variable` при локальному запуску; була відсутня перевірка `uname -s == Linux`, `tar` не передавав `--no-same-owner`, а файл у Git-індексі мав права `100644`.
-- **Стало:** додано перевірку `[[ "$(uname -s)" != "Linux" ]]`, прапорець `--no-same-owner` при розпакуванні, умовний запис у `GITHUB_PATH` (`if [[ -n "${GITHUB_PATH:-}" ]]; then ... fi`) та встановлено права `100755` у Git-індексі.
-- **Доказ:** скрипт успішно виконано локально без `GITHUB_PATH` (`env -u GITHUB_PATH RUNNER_TEMP=/tmp bash ./.github/scripts/install-lychee.sh`, exit 0).
+- **Категорія/пріоритет:** CI / надійність скрипту, закрито (`v1.1.0`).
+- **Було:** у `.github/scripts/install-lychee.sh` під `set -euo pipefail` виконувався безумовний запис у `GITHUB_PATH`, що спричиняло помилку при локальному запуску; не було перевірки `uname -s == Linux`, `tar` не передавав `--no-same-owner`, а файл у Git-індексі мав права `100644`.
+- **Стало:** додано перевірку `[[ "$(uname -s)" != "Linux" ]]`, `--no-same-owner`, умовний запис у `GITHUB_PATH` (`if [[ -n "${GITHUB_PATH:-}" ]]; then ... fi`) та права `100755` у Git-індексі.
 
-### A-05 — чистий summary, стійкість до мережевих збоїв та повне покриття у `link-check.yml`
+### A-05 — чистий summary та стійкість до мережевих збоїв у `link-check.yml`
 
-- **Категорія/пріоритет:** CI / спостережуваність, закрито (реліз `v1.1.0`).
-- **Було:** `stderr` від `--verbose` змішувався з Markdown-звітом у `$GITHUB_STEP_SUMMARY`; `lychee` запускався без `--max-retries`, `--retry-wait-time`, `--timeout` і `concurrency`; перевірявся лише `./README.md`, без `./AUDIT_REPORT.md`.
-- **Стало:** додано `concurrency` (`cancel-in-progress: true`), параметри `--max-retries 2 --retry-wait-time 2 --timeout 20`, розділення потоку діагностики від чистого звіту через `--output "$RUNNER_TEMP/lychee-summary.md"` та перевірку обох документів (`./README.md` і `./AUDIT_REPORT.md`).
-- **Доказ:** локальний прогін `lychee` із точною командою workflow перевірив усі посилання обох файлів із `Errors: 0` та чистим Markdown-звітом у файлі виводу.
+- **Категорія/пріоритет:** CI / спостережуваність, закрито (`v1.1.0`, доповнено у PR `#4`).
+- **Було:** `stderr` від `--verbose` змішувався з Markdown-звітом у `$GITHUB_STEP_SUMMARY`; не було `concurrency`, `--max-retries`, `--retry-wait-time`, `--timeout` і `GITHUB_TOKEN`.
+- **Стало:** додано `concurrency` (`cancel-in-progress: true`), `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}`, `--max-retries 2 --retry-wait-time 2 --timeout 20` та розділення потоку діагностики через `--output "$RUNNER_TEMP/lychee-summary.md"`.
 
-### A-06 — гігієна репозиторію, `.gitattributes` та збагачення `README.md`
+### A-06 — гігієна репозиторію та `.gitattributes`
 
-- **Категорія/пріоритет:** документація / DevOps, закрито (реліз `v1.1.0`).
-- **Було:** `.gitattributes` охоплював лише `*.md`; у `README.md` контакти дублювалися тричі без прямих посилань на продукти DIST Hub та без англомовного блоку; на `origin` залишалися старі злиті гілки `codex/*`, а `delete_branch_on_merge` було вимкнено.
-- **Стало:** `.gitattributes` розширено правилами `eol=lf` для `*.sh`, `*.yml`, `*.yaml`; у `README.md` прибрано зайве дублювання контактів, додано таблицю ключових продуктів DIST Hub (`BCK`, `KubeLens`, `PyMon NOC`, `MyGit`, `Uptime Monitor`, `NetScope Enterprise`, `RDM Manager`) і згорнутий блок `English Summary`; застарілі віддалені гілки видалено, увімкнено `delete_branch_on_merge=true` та вказано `homepage`.
+- **Категорія/пріоритет:** документація / DevOps, закрито (`v1.1.0`).
+- **Було:** `.gitattributes` охоплював лише `*.md`; на `origin` залишалися старі злиті гілки, а `delete_branch_on_merge` було вимкнено.
+- **Стало:** `.gitattributes` розширено правилами `eol=lf` для `*.sh`, `*.yml`, `*.yaml`; застарілі віддалені гілки видалено, увімкнено `delete_branch_on_merge=true` та задано `homepageUrl`.
+
+### A-07 — усунення витоку номера телефону в `README.md`
+
+- **Категорія/пріоритет:** приватність / безпека (P2), закрито (`v1.2.0`).
+- **Було:** у PR `#6` (`bac970d`) під час оновлення брендингу в `README.md` (badge Telegram та блок `English Summary`) випадково повернули URL із номером телефону замість публічного handle (попри попереднє виправлення `12c20dc`).
+- **Стало:** обидва посилання в `README.md` замінено на публічний handle `https://t.me/Andreichuk_Yaroslav` зі збереженням нейтрального оформлення `Telegram-Contact` / `Telegram`.
+
+### A-08 — синхронізація `README.md` та опису репозиторію GitHub
+
+- **Категорія/пріоритет:** документація / супровід (P3), закрито (`v1.2.0`).
+- **Було:** після PR `#4`–`#7` у таблиці `README.md` з'явилися 11 продуктів (`WPods`, `Claude Switch`, `Codex Switch`, `Світло ІФ`), платформи `macOS`/`Windows` і `Swift`, але `English Summary` описував лише 7 продуктів без `macOS`, `Codex Switch` не вказував `Windows`, таблиця стеку не містила `Swift`, а `description` репозиторію GitHub залишався зі старим персональним брендингом.
+- **Стало:** синхронізовано підзаголовок (додано `macOS`), рядок `Codex Switch` (додано `Windows`), рядок `Мови програмування` (додано `Swift`), блок `English Summary` (усі 11 продуктів і `macOS`) та оновлено `description` репозиторію на GitHub під `DIST Ecosystem`.
+
+### A-09 — ізоляція CI від архівних посилань та TLS-захист завантажувача
+
+- **Категорія/пріоритет:** надійність CI / безпека (P3), закрито (`v1.2.0`).
+- **Було:** `link-check.yml` перевіряв `./AUDIT_REPORT.md` разом із `./README.md`, через що 2026-11-23 щотижневий запуск `45255004179` впав із HTTP `503` на довідковому URL у звіті; `curl` у `install-lychee.sh` не примушував `--proto '=https' --tlsv1.2`.
+- **Стало:** `link-check.yml` перевіряє лише `./README.md`, а `curl` у `install-lychee.sh` примусово використовує `--proto '=https' --tlsv1.2`.
+
+### A-10 — узгодження `AUDIT_REPORT.md` із фактичним станом `HEAD`
+
+- **Категорія/пріоритет:** техборг / документація (P2), закрито (`v1.2.0`).
+- **Було:** `AUDIT_REPORT.md` посилався на вже злиту гілку `feat/profile-and-ci-improvements`, застарілу дату `2026-11-13` і містив внутрішні суперечності щодо `concurrency` та переліку перевірених файлів.
+- **Стало:** документ оновлено під ревізію `v1.2.0`, усунено всі суперечності та задокументовано виправлення `A-07`–`A-10`.
 
 ## 5. Аудит БД
 
-База даних відсутня й не потрібна. Немає клієнта, схеми, ORM, SQL, migration чи application state. SQLite/PostgreSQL у README — навички автора. Зміни БД або міграція не виправдані. Постійні дані — Markdown у Git; звіти CI зберігає платформа GitHub. Її retention, незалежний backup та account recovery до цього коду не належать і тут не перевірялися.
+База даних відсутня й не потрібна. Немає клієнта, схеми, ORM, SQL, migration чи application state. `SQLite`/`PostgreSQL` у `README.md` — частина технологічного стеку екосистеми. Постійні дані — Markdown у Git; звіти CI зберігає платформа GitHub.
 
 ## 6. Технологічні заміни
 
 | Компонент | Було | Стало | Причина | Ризик/складність |
 |---|---|---|---|---|
-| Встановлення Lychee | Action завантажувала артефакт без digest pin | Версійний CLI з SHA-256 verification до запуску | Контроль байтів виконуваного артефакту | Мала; digest оновлювати разом із версією |
+| Встановлення Lychee | Action завантажувала артефакт без digest pin | Версійний CLI з HTTPS/TLS 1.2+ та SHA-256 verification до запуску | Контроль байтів і транспорту виконуваного артефакту | Мала; digest оновлювати разом із версією |
 
-Перехід інтегрований у main squash-комітом dad0bb94. Для наступного upgrade: перевірити upstream release, взяти asset digest із довіреного джерела, змінити версію й digest разом, пройти positive/negative CI, за потреби повернути попередній pin. Інших замін не потрібно.
+Для наступного upgrade: перевірити upstream release, взяти asset digest із довіреного джерела, змінити версію й digest разом у PR, пройти CI. Інших замін не потрібно.
 
 ## 7. Що залишити без змін
 
-- Markdown профілю і перевірку тільки README.
-- Один короткий GitHub Actions job, Ubuntu runner і щотижневу перевірку.
-- Два SHA-pinned checkout inputs (Lychee Action вилучений), мінімальні права і credentials-free checkout.
+- Markdown профілю (`README.md`) і перевірку лише `./README.md` у CI.
+- Один короткий GitHub Actions job із `concurrency`, Ubuntu runner і щотижневою перевіркою.
+- SHA-pinned `actions/checkout` із `persist-credentials: false`, `contents: read` і верифікований SHA-256 інсталятор `lychee`.
 - Git як єдине власне джерело даних.
-- Branch protection з PR/check та без вимоги другого reviewer.
+- Branch protection на `main` із required PR/`link-checker`, `enforce_admins=true` та без вимоги другого reviewer.
 - Відсутність бази, серверної частини, генератора і контейнерів.
 
 ## 8. Спрощення
 
-Зайвих пакетів, сервісів або платної інфраструктури немає. Installer потрібен тільки для перевірки SHA до запуску binary. Не додавати окремий package manager, CI bot, cache, concurrency, API, БД чи інфраструктурні сервіси без вимірюваної потреби. Текстові контакти й надалі доступні, якщо SVG badges недоступні.
+Зайвих пакетів, сервісів або платної інфраструктури немає. `install-lychee.sh` потрібен лише для перевірки SHA-256 до запуску бінарного файлу. Не додавати окремий package manager, CI bot, кеш, API, БД чи інфраструктурні сервіси без вимірюваної потреби.
 
 ## 9. Цільова архітектура
 
-README в Git — профіль GitHub. PR, push, schedule і manual запускають ефемерний runner із read-only permissions та п'ятихвилинним лімітом. Runner клонує код без persist token, перевіряє SHA-256 release archive, встановлює Lychee й сканує лише README. Report потрапляє до GitHub job summary; точний exit code визначає статус. Protected main приймає тільки PR після успішного `link-checker`. Окремі storage, production credentials, API чи deployment не потрібні.
+`README.md` у Git — профіль `DIST Ecosystem` на GitHub. PR, push, schedule і manual запускають ефемерний runner із `contents: read`, `concurrency` та п'ятихвилинним лімітом. Runner клонує код без збереження токена, завантажує `lychee` по HTTPS (TLS 1.2+), перевіряє SHA-256 архіву та сканує `./README.md` (з передачею `GITHUB_TOKEN` для запитів до GitHub API). Чистий Markdown-звіт потрапляє до `$GITHUB_STEP_SUMMARY`; точний exit code визначає статус. Protected `main` приймає зміни тільки через PR після успішного `link-checker`.
 
 ## 10. План модернізації та статус
 
 | Фаза | Статус | Критерій завершення |
 |---|---|---|
 | 0 — критичне/дані | Завершено; критичних проблем і БД немає | P0/P1 = 0 |
-| 1 — безпечні перевірки | Реалізовано; всі events сигналізують фактичний результат | Broken fixture → exit 2, healthy → exit 0 |
-| 2 — архітектура і база | Завершено; база не потрібна; main захищена | Required PR/status перевірені через GitHub API |
-| 3 — supply chain | Реалізовано; release asset SHA pinned | Installer verify → install пройшов |
-| 4 — ресурси | Реалізовано; мережеві й job таймаути задані | Curl retries/60 s; job 5 min |
+| 1 — безпечні перевірки | Реалізовано; всі події повертають точний exit code, без хибних падінь на архіві | `./README.md` проходить у PR та push CI |
+| 2 — архітектура і база | Завершено; база не потрібна; `main` захищена | Required PR/status перевірені через GitHub API |
+| 3 — supply chain і приватність | Реалізовано; SHA/TLS pin, номер телефону прибрано | Installer verify проходить; публічний handle у `README.md` |
+| 4 — ресурси | Реалізовано; мережеві, `concurrency` й job таймаути задані | Curl retries/60 s; job 5 min |
 | 5 — супровід | Майбутні CLI upgrade через PR | Версія й digest змінюються та проходять CI разом |
 
 ## 11. Чого не робити
 
-Не переписувати README як вебзастосунок; не додавати БД/API, npm build, контейнеризацію, Kubernetes чи microservices; не підміняти перевірений digest рухомим URL; не трактувати HTTP 200 як майбутню гарантію доступності. Ці зміни ускладнили б профіль без технічної потреби.
+Не переписувати профіль як вебзастосунок; не додавати БД/API, npm build, контейнеризацію, Kubernetes чи microservices; не підміняти перевірений digest рухомим URL; не публікувати особисті телефонні номери в публічних профілях; не трактувати HTTP 200 як майбутню гарантію доступності.
 
 ## 12. Обмеження
 
-- Scope не охоплює сайти та окремі продукти у README.
-- 7/7 HTTPS URL були доступні в момент перевірки; зовнішня доступність змінюється. Email-доставку та зовнішні сторінки як системи не тестували.
-- Локальний Lychee CLI перевірив README та позитивні/негативні локальні Markdown fixtures; це не підміняє остаточний GitHub-hosted run із точної PR-ревізії.
-- Linux x86_64 asset локально завантажено і перевірено через installer. Upstream digest для aarch64 закріплено, але ARM CI runner не запускався.
-- Повний SBOM, MFA/recovery акаунта, GitHub log-retention і незалежне відновлення акаунта поза межами коду та цього аудиту.
-- PR #1 merged 2026-10-28 після зеленого required check (`dad0bb9`), push-перевірка main пройшла, після чого випущено реліз `v1.0.2`. Оновлення від 2026-11-13 інтегруються через PR із гілки `feat/profile-and-ci-improvements` у `main` для випуску релізу `v1.1.0`.
+- Scope не охоплює зовнішні сайти та окремі продукти DIST Hub у `README.md`.
+- Доступність зовнішніх URL залежить від сторонніх серверів у момент перевірки.
+- Upstream digest для `aarch64` закріплено в `install-lychee.sh`, але ARM CI runner не використовувався (workflow працює на `ubuntu-latest` `x86_64`).
+- Повний SBOM, 2FA/recovery GitHub-акаунта, GitHub log-retention та незалежне відновлення акаунта поза межами коду й цього аудиту.
 
 ## 13. Методологія та джерела
 
 ### Виконані перевірки
 
-- Підтверджено початкову чисту main та її збіг з origin до підготовки змін.
-- `actionlint` v1.7.12 для оновленого workflow: пройшов.
-- `git diff --check`: пройшов.
-- GitHub Release API Lychee v0.24.2: platform-specific SHA-256; локальний installer у Git Bash фактично завантажив, перевірив, розпакував і встановив архів.
-- Windows CLI того самого Lychee release, digest архіву перевірено: README exit 0; справний локальний link exit 0; відсутній local target exit 2.
-- GitHub main protection API: PR required, strict status `link-checker`, enforce admins, approval count 0, force-push/deletions disabled.
-- [PR #1 required link-checker passed on c6e4534](https://github.com/ajjs1ajjs/ajjs1ajjs/actions/runs/40717893411); [squash merge dad0bb9 push run passed](https://github.com/ajjs1ajjs/ajjs1ajjs/actions/runs/40718273937).
+- `git diff --check`: перевірка відсутності CRLF, пробілів у кінці рядків і маркерів конфлікту.
+- `git ls-files -s`: перевірка збереження режиму `100755` для `.github/scripts/install-lychee.sh`.
+- GitHub API (`repos/ajjs1ajjs/ajjs1ajjs/branches/main/protection`, `gh repo view`, `gh run list`, `gh api .../releases/latest`): підтверджено branch protection, `deleteBranchOnMerge=true`, актуальність `actions/checkout v7.0.1` та `lychee v0.24.2` станом на 2026-11-28.
+- PR і push CI (`Check Links` / `link-checker`) на GitHub Actions після змін для релізу `v1.2.0`.
 
-### Джерела, перевірені 2026-10-28
+### Джерела
 
 - [S1 — checkout releases](https://github.com/actions/checkout/releases)
 - [S2 — checkout action.yml у точному SHA](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/action.yml)
-- [S3 — Lychee Action releases](https://github.com/lycheeverse/lychee-action/releases); Action не використовується у новому workflow
+- [S3 — Lychee Action releases](https://github.com/lycheeverse/lychee-action/releases) (Action не використовується у workflow)
 - [S4 — Lychee v0.24.2 release metadata та asset digest](https://api.github.com/repos/lycheeverse/lychee/releases/tags/lychee-v0.24.2)
 - [S5 — Lychee v0.24.2 release assets](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2)
 - [S6 — GHSA-65rg-554r-9j5x / CVE-2024-48908](https://github.com/lycheeverse/lychee-action/security/advisories/GHSA-65rg-554r-9j5x)
@@ -195,5 +198,3 @@ README в Git — профіль GitHub. PR, push, schedule і manual запус
 - [S9 — GitHub protected branches і required checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 - [S10 — GitHub Actions job timeout](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes)
 - [S11 — GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
-
-**Змінено в гілці `feat/profile-and-ci-improvements` (2026-11-13):** `.gitattributes`, `.github/scripts/install-lychee.sh`, `.github/workflows/link-check.yml`, `README.md`, `AUDIT_REPORT.md`. Усі зміни входять до protected `main` через PR із пройденим `link-checker`, після чого створюється реліз `v1.1.0`.
