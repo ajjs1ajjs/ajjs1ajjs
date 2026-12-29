@@ -26,6 +26,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check README against the DIST catalog
+        run: bash ./.github/scripts/check-catalog.sh
+
       - name: Install verified Lychee CLI
         run: bash ./.github/scripts/install-lychee.sh
 
