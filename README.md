@@ -15,7 +15,7 @@
 
 ---
 
-**[DIST Hub](https://ajjs1ajjs.github.io/dist/)** — основна вітрина: скриншоти, ціни, інструкції та завантаження. Релізи в DIST мають контрольні суми `SHA-256`, а вбудовані оновлення KubeLens, RDM, Vilno VPN і NetScope перевіряють цифровий підпис. Телеметрії немає; платні програми звертаються до сервера ліцензій для активації.
+**[DIST Hub](https://ajjs1ajjs.github.io/dist/)** — основна вітрина зі скриншотами, цінами, інструкціями та завантаженнями. Релізи, опубліковані в DIST, мають контрольні суми `SHA-256`, а вбудовані оновлення KubeLens, RDM, Vilno VPN і NetScope перевіряють цифровий підпис. Платні програми звертаються до сервера ліцензій для активації та перевірки ключа.
 
 <a id="infra"></a>
 
@@ -59,7 +59,7 @@
 
 | Продукт | Призначення | Стек |
 | :--- | :--- | :--- |
-| **[Світло ІФ](https://ajjs1ajjs.github.io/dist/p/svitlo-if/)** | Графіки відключень світла в Івано-Франківську та області: пошук черги за адресою і сповіщення | `Cloudflare Workers` `D1` `TypeScript` |
+| **[Світло ІФ](https://ajjs1ajjs.github.io/dist/p/svitlo-if/)** | Текстові графіки відключень, інтерактивний мінізастосунок і сповіщення для кількох адрес в Івано-Франківську та області | `Cloudflare Workers` `D1` `TypeScript` |
 | **[@film_uabot](https://ajjs1ajjs.github.io/dist/p/film-uabot/)** | Telegram-бот агрегації легальних кіноплатформ України зі скорингом і Smart-Redirect у Chrome | `Cloudflare Workers` `D1` `TypeScript` |
 
 <a id="more"></a>
@@ -105,7 +105,7 @@ I design and operate backups, monitoring, self-hosted services and desktop apps.
 | **Open source** (free) | [WPods](https://ajjs1ajjs.github.io/dist/p/wpods/) · [Claude Switch](https://ajjs1ajjs.github.io/dist/p/claude-switch/) · [Codex Switch](https://ajjs1ajjs.github.io/dist/p/codex-switch/) |
 | **Bots, games, PWAs, courses** (free) | See the [full catalog](https://ajjs1ajjs.github.io/dist/) |
 
-DIST releases ship with `SHA-256` checksums. There is no telemetry; paid apps contact the license server for activation.
+Releases published in DIST include `SHA-256` checksums. Paid apps contact the license server to activate and verify their keys.
 
 **Available for hire:** DevOps / SRE, desktop apps, Telegram bots and websites. [Email](mailto:yaroslav.andreichuk@gmail.com) · [Telegram](https://t.me/Andreichuk_Yaroslav)
 
