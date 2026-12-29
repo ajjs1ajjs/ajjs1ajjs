@@ -14,10 +14,20 @@ hub_html="$(fetch "$hub/")"
 sitemap="$(fetch "$hub/sitemap.xml")"
 status=0
 
-expected="$(grep -oE '<title>[^<]*' <<<"$hub_html" | grep -oE '[0-9]+ проєкт' | grep -oE '[0-9]+' || true)"
-if [[ ! "$expected" =~ ^[0-9]+$ ]]; then
+expected="$(grep -oE '<article[[:space:]]+class="card([[:space:]]|")' <<<"$hub_html" | wc -l | tr -d '[:space:]' || true)"
+if [[ ! "$expected" =~ ^[1-9][0-9]*$ ]]; then
+  echo "На вітрині не знайдено карток проєктів" >&2
+  exit 1
+fi
+
+title_count="$(grep -oE '<title>[^<]*' <<<"$hub_html" | grep -oE '[0-9]+ проєкт' | grep -oE '[0-9]+' || true)"
+if [[ ! "$title_count" =~ ^[0-9]+$ ]]; then
   echo "Не вдалося прочитати кількість проєктів із <title> вітрини" >&2
   exit 1
+fi
+if [[ "$title_count" != "$expected" ]]; then
+  echo "Заголовок вітрини вказує $title_count проєктів, знайдено $expected карток" >&2
+  status=1
 fi
 
 counts="$(grep -oE '[0-9]+[ _](проєкт|[Pp]roject)' "$readme" | grep -oE '^[0-9]+' || true)"
