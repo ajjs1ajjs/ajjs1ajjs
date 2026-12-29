@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly version="v0.24.2"
+readonly version="v0.25.0"
 
 if [[ "$(uname -s)" != "Linux" ]]; then
   printf 'Unsupported runner OS: %s (expected Linux)\n' "$(uname -s)" >&2
@@ -11,11 +11,11 @@ fi
 case "$(uname -m)" in
   x86_64)
     readonly archive="lychee-x86_64-unknown-linux-gnu.tar.gz"
-    readonly expected_sha256="1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a"
+    readonly expected_sha256="740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f"
     ;;
   aarch64)
     readonly archive="lychee-aarch64-unknown-linux-gnu.tar.gz"
-    readonly expected_sha256="91a7bd65685da41b90ccb9bc867a3d649a7818042dae04ff405e55a25bddee4c"
+    readonly expected_sha256="1efac07014185d7e4b14e7f06348648694ecad6b52dcd0fe2478201773d70d8b"
     ;;
   *)
     printf 'Unsupported runner architecture: %s\n' "$(uname -m)" >&2
@@ -25,7 +25,8 @@ esac
 
 readonly runner_temp="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 readonly install_dir="$runner_temp/lychee/bin"
-readonly work_dir="$(mktemp -d "$runner_temp/lychee-download.XXXXXX")"
+work_dir="$(mktemp -d "$runner_temp/lychee-download.XXXXXX")"
+readonly work_dir
 trap 'rm -rf "$work_dir"' EXIT
 
 curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
